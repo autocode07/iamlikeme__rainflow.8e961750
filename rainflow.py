@@ -35,7 +35,7 @@ def reversals(series):
         if x_next == x:
             continue
         d_next = x_next - x
-        if d_last * d_next < 0:
+        if d_next * d_last < 0:
             yield x
         x_last, x = x, x_next
         d_last = d_next
