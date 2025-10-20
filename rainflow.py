@@ -63,14 +63,12 @@ def extract_cycles(series):
     define cycle amplitude and mult equals to 1.0 for full cycles and 0.5
     for half cycles.
     """
-    points = deque()
 
     for x in reversals(series):
         points.append(x)
         while len(points) >= 3:
             # Form ranges X and Y from the three most recent points
             X = abs(points[-2] - points[-1])
-            Y = abs(points[-3] - points[-2])
 
             if X < Y:
                 # Read the next point
