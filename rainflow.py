@@ -31,15 +31,6 @@ def reversals(series):
     x_last, x = next(series), next(series)
     d_last = (x - x_last)
 
-    for x_next in series:
-        if x_next == x:
-            continue
-        d_next = x_next - x
-        if d_last * d_next < 0:
-            yield x
-        x_last, x = x, x_next
-        d_last = d_next
-
 
 def _sort_lows_and_highs(func):
     "Decorator for extract_cycles"
